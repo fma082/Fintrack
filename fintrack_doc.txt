@@ -1,0 +1,22 @@
+FinTrack - SaaS Finance Dashboard Documentation
+1. Project Overview
+FinTrack is a SaaS-based personal finance dashboard designed to help users track their expenses across categories and subcategories. The platform features data visualizations, tables, and automation rules to keep users informed about their financial behavior. It integrates with external APIs and uses Supabase for authentication and database management.
+2. Tech Stack
+ - Frontend: Next.js 14 (App Router) - Styling: Tailwind CSS + Shadcn UI - Database: Supabase (PostgreSQL + Auth) - Charts: Recharts - State Management: React Query or Zustand - Validation: Zod + React Hook Form - Deployment: Vercel - External APIs: CurrencyAPI (e.g., exchangerate.host) 
+3. Core Features (MVP)
+ - User authentication (email and social login) - Expense tracking with category and subcategory assignment - Tables displaying monthly transactions - Charts for spending by category and monthly evolution - Automation rules (alerts based on spending thresholds) - API integration for currency conversion 
+4. Database Schema (Supabase)
+Table: users
+ - id (uuid, PK) - email (string) - name (string) - created_at (timestamp) 
+Table: expenses
+ - id (uuid, PK) - user_id (FK -> users.id) - amount (decimal) - currency (string) - category_id (FK -> categories.id) - subcategory_id (FK -> subcategories.id) - date (date) - description (text) - created_at (timestamp) 
+Table: categories
+ - id (uuid, PK) - user_id (FK -> users.id) - name (string) - icon (string) - created_at (timestamp) 
+Table: subcategories
+ - id (uuid, PK) - category_id (FK -> categories.id) - name (string) - created_at (timestamp) 
+Table: rules (for future automation)
+ - id (uuid, PK) - user_id (FK) - condition (string) - category_id (FK, optional) - action_type (string) - created_at (timestamp) 
+5. Suggested Folder Structure (Next.js App Router)
+ /app   /dashboard     /expenses     /categories     /subcategories   /api     /auth     /expenses     /categories   /login   /register /components   /ui (Shadcn UI components)   /charts (Reusable chart components)   /tables (Reusable table components)   /layout (Sidebar, Header, etc.) /lib   supabase.ts   utils.ts   validations.ts /types   index.ts (Type definitions) /hooks   useExpenses.ts   useCategories.ts /public /styles   globals.css .env.local 
+6. Notes and Future Improvements
+ - Add OpenBanking or Plaid API integration to import bank transactions. - Implement budget goals and progress tracking. - Enable email or push notifications for automation rules. - Add multi-user sharing or family budgeting features. - Consider mobile responsiveness or a dedicated mobile app. 
